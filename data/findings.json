@@ -1,0 +1,426 @@
+{
+  "timestamp": "2026-05-31T14:07:59.697274",
+  "routes_scanned": 11,
+  "findings": [
+    {
+      "path": "/",
+      "method": "GET",
+      "severity": "HIGH",
+      "category": "missing_header",
+      "description": "Missing header: Content-Security-Policy"
+    },
+    {
+      "path": "/",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Frame-Options"
+    },
+    {
+      "path": "/",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Content-Type-Options"
+    },
+    {
+      "path": "/",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Strict-Transport-Security"
+    },
+    {
+      "path": "/",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Referrer-Policy"
+    },
+    {
+      "path": "/login",
+      "method": "GET",
+      "severity": "HIGH",
+      "category": "missing_header",
+      "description": "Missing header: Content-Security-Policy"
+    },
+    {
+      "path": "/login",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Frame-Options"
+    },
+    {
+      "path": "/login",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Content-Type-Options"
+    },
+    {
+      "path": "/login",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Strict-Transport-Security"
+    },
+    {
+      "path": "/login",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Referrer-Policy"
+    },
+    {
+      "path": "/login",
+      "method": "POST",
+      "severity": "HIGH",
+      "category": "missing_header",
+      "description": "Missing header: Content-Security-Policy"
+    },
+    {
+      "path": "/login",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Frame-Options"
+    },
+    {
+      "path": "/login",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Content-Type-Options"
+    },
+    {
+      "path": "/login",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Strict-Transport-Security"
+    },
+    {
+      "path": "/login",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Referrer-Policy"
+    },
+    {
+      "path": "/register",
+      "method": "GET",
+      "severity": "HIGH",
+      "category": "missing_header",
+      "description": "Missing header: Content-Security-Policy"
+    },
+    {
+      "path": "/register",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Frame-Options"
+    },
+    {
+      "path": "/register",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Content-Type-Options"
+    },
+    {
+      "path": "/register",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Strict-Transport-Security"
+    },
+    {
+      "path": "/register",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Referrer-Policy"
+    },
+    {
+      "path": "/register",
+      "method": "POST",
+      "severity": "HIGH",
+      "category": "missing_header",
+      "description": "Missing header: Content-Security-Policy"
+    },
+    {
+      "path": "/register",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Frame-Options"
+    },
+    {
+      "path": "/register",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Content-Type-Options"
+    },
+    {
+      "path": "/register",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Strict-Transport-Security"
+    },
+    {
+      "path": "/register",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Referrer-Policy"
+    },
+    {
+      "path": "/dashboard",
+      "method": "GET",
+      "severity": "HIGH",
+      "category": "missing_header",
+      "description": "Missing header: Content-Security-Policy"
+    },
+    {
+      "path": "/dashboard",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Frame-Options"
+    },
+    {
+      "path": "/dashboard",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Content-Type-Options"
+    },
+    {
+      "path": "/dashboard",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Strict-Transport-Security"
+    },
+    {
+      "path": "/dashboard",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Referrer-Policy"
+    },
+    {
+      "path": "/search",
+      "method": "GET",
+      "severity": "HIGH",
+      "category": "missing_header",
+      "description": "Missing header: Content-Security-Policy"
+    },
+    {
+      "path": "/search",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Frame-Options"
+    },
+    {
+      "path": "/search",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Content-Type-Options"
+    },
+    {
+      "path": "/search",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Strict-Transport-Security"
+    },
+    {
+      "path": "/search",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Referrer-Policy"
+    },
+    {
+      "path": "/search",
+      "method": "GET",
+      "severity": "HIGH",
+      "category": "reflection",
+      "description": "Input reflection detected: marker 'AUTO_TEST_12345' reflected in response body"
+    },
+    {
+      "path": "/profile",
+      "method": "GET",
+      "severity": "HIGH",
+      "category": "missing_header",
+      "description": "Missing header: Content-Security-Policy"
+    },
+    {
+      "path": "/profile",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Frame-Options"
+    },
+    {
+      "path": "/profile",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Content-Type-Options"
+    },
+    {
+      "path": "/profile",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Strict-Transport-Security"
+    },
+    {
+      "path": "/profile",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Referrer-Policy"
+    },
+    {
+      "path": "/admin",
+      "method": "GET",
+      "severity": "HIGH",
+      "category": "status_code",
+      "description": "Server error: HTTP 500"
+    },
+    {
+      "path": "/admin",
+      "method": "GET",
+      "severity": "HIGH",
+      "category": "missing_header",
+      "description": "Missing header: Content-Security-Policy"
+    },
+    {
+      "path": "/admin",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Frame-Options"
+    },
+    {
+      "path": "/admin",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Content-Type-Options"
+    },
+    {
+      "path": "/admin",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Strict-Transport-Security"
+    },
+    {
+      "path": "/admin",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Referrer-Policy"
+    },
+    {
+      "path": "/admin",
+      "method": "GET",
+      "severity": "HIGH",
+      "category": "error_leakage",
+      "description": "Python Traceback Exposed"
+    },
+    {
+      "path": "/admin",
+      "method": "GET",
+      "severity": "CRITICAL",
+      "category": "error_leakage",
+      "description": "Werkzeug Debug Mode Active"
+    },
+    {
+      "path": "/settings",
+      "method": "GET",
+      "severity": "HIGH",
+      "category": "missing_header",
+      "description": "Missing header: Content-Security-Policy"
+    },
+    {
+      "path": "/settings",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Frame-Options"
+    },
+    {
+      "path": "/settings",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Content-Type-Options"
+    },
+    {
+      "path": "/settings",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Strict-Transport-Security"
+    },
+    {
+      "path": "/settings",
+      "method": "GET",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Referrer-Policy"
+    },
+    {
+      "path": "/settings",
+      "method": "POST",
+      "severity": "HIGH",
+      "category": "missing_header",
+      "description": "Missing header: Content-Security-Policy"
+    },
+    {
+      "path": "/settings",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Frame-Options"
+    },
+    {
+      "path": "/settings",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: X-Content-Type-Options"
+    },
+    {
+      "path": "/settings",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Strict-Transport-Security"
+    },
+    {
+      "path": "/settings",
+      "method": "POST",
+      "severity": "MEDIUM",
+      "category": "missing_header",
+      "description": "Missing header: Referrer-Policy"
+    }
+  ],
+  "summary": {
+    "CRITICAL": 1,
+    "HIGH": 14,
+    "MEDIUM": 44,
+    "LOW": 0,
+    "INFO": 0
+  }
+}

@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPentest Security Report</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: #e8e8ed;
+            --text-secondary: #8b8b9e;
+            --text-muted: #55556a;
+            --accent-blue: #5b7fff;
+            --accent-purple: #a855f7;
+            --accent-gradient: linear-gradient(135deg, #5b7fff, #a855f7);
+            --severity-critical: #ff4757;
+            --severity-high: #ff6348;
+            --severity-medium: #ffa502;
+            --severity-low: #2ed573;
+            --severity-info: #1e90ff;
+            --glow-blue: 0 0 30px rgba(91, 127, 255, 0.15);
+            --glow-purple: 0 0 30px rgba(168, 85, 247, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Animated Background ──────────────────────────────── */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(91, 127, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(45, 213, 115, 0.04) 0%, transparent 50%);
+            animation: bgShift 20s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes bgShift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-5%, -5%) rotate(3deg); }
+        }
+
+        /* ── Header ───────────────────────────────────────────── */
+        .header {
+            padding: 40px 48px 30px;
+            border-bottom: 1px solid var(--border-glass);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--accent-gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: var(--glow-blue);
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-timestamp {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .header-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ── Container ────────────────────────────────────────── */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 48px 60px;
+        }
+
+        /* ── Metrics Grid ─────────────────────────────────────── */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .metric-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeSlideUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--glow-blue);
+        }
+
+        .metric-card:nth-child(1) { animation-delay: 0.1s; }
+        .metric-card:nth-child(2) { animation-delay: 0.15s; }
+        .metric-card:nth-child(3) { animation-delay: 0.2s; }
+        .metric-card:nth-child(4) { animation-delay: 0.25s; }
+        .metric-card:nth-child(5) { animation-delay: 0.3s; }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .metric-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .metric-value.status {
+            color: #ff4757;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* ── Severity Bar ─────────────────────────────────────── */
+        .severity-bar {
+            display: flex;
+            gap: 3px;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 24px 0;
+            background: var(--bg-card);
+        }
+
+        .severity-segment {
+            height: 100%;
+            transition: width 0.8s ease;
+            border-radius: 2px;
+        }
+
+        .severity-segment.critical { background: var(--severity-critical); }
+        .severity-segment.high { background: var(--severity-high); }
+        .severity-segment.medium { background: var(--severity-medium); }
+        .severity-segment.low { background: var(--severity-low); }
+        .severity-segment.info { background: var(--severity-info); }
+
+        /* ── Glass Panel ──────────────────────────────────────── */
+        .glass-panel {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            animation: fadeSlideUp 0.6s ease forwards;
+            opacity: 0;
+            animation-delay: 0.35s;
+        }
+
+        .panel-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ── Category Cards ───────────────────────────────────── */
+        .category-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .category-card:hover {
+            border-color: rgba(91, 127, 255, 0.2);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+
+        .category-header:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .category-icon {
+            font-size: 18px;
+        }
+
+        .category-label {
+            font-weight: 600;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        .category-count {
+            background: rgba(91, 127, 255, 0.15);
+            color: var(--accent-blue);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 99px;
+        }
+
+        .category-chevron {
+            font-size: 12px;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .category-card.collapsed .category-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .category-body {
+            padding: 0 20px 16px;
+            max-height: 600px;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .category-card.collapsed .category-body {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        /* ── Finding Rows ─────────────────────────────────────── */
+        .finding-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 13px;
+        }
+
+        .finding-row:last-child {
+            border-bottom: none;
+        }
+
+        .severity-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .severity-badge.critical { background: rgba(255, 71, 87, 0.15); color: var(--severity-critical); }
+        .severity-badge.high { background: rgba(255, 99, 72, 0.15); color: var(--severity-high); }
+        .severity-badge.medium { background: rgba(255, 165, 2, 0.15); color: var(--severity-medium); }
+        .severity-badge.low { background: rgba(46, 213, 115, 0.15); color: var(--severity-low); }
+        .severity-badge.info { background: rgba(30, 144, 255, 0.15); color: var(--severity-info); }
+
+        .finding-method {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--accent-blue);
+            flex-shrink: 0;
+        }
+
+        .finding-path {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            min-width: 80px;
+        }
+
+        .finding-desc {
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        /* ── Diff Panel ───────────────────────────────────────── */
+        .diff-panel {
+            border-left: 3px solid var(--accent-purple);
+        }
+
+        .diff-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .diff-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .diff-badge.new {
+            background: rgba(255, 99, 72, 0.15);
+            color: var(--severity-high);
+        }
+
+        .diff-badge.resolved {
+            background: rgba(46, 213, 115, 0.15);
+            color: var(--severity-low);
+        }
+
+        /* ── Routes Table ─────────────────────────────────────── */
+        .routes-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .routes-table th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .routes-table td {
+            padding: 10px 12px;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .routes-table tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .method-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .method-badge.method-get {
+            background: rgba(46, 213, 115, 0.12);
+            color: var(--severity-low);
+        }
+
+        .method-badge.method-post {
+            background: rgba(91, 127, 255, 0.12);
+            color: var(--accent-blue);
+        }
+
+        .route-path {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-primary);
+        }
+
+        .route-source {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .status-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .status-code.status-ok { color: var(--severity-low); }
+        .status-code.status-warn { color: var(--severity-medium); }
+        .status-code.status-error { color: var(--severity-critical); }
+
+        /* ── Footer ───────────────────────────────────────────── */
+        .footer {
+            text-align: center;
+            padding: 32px;
+            color: var(--text-muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        /* ── Responsive ───────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .header { padding: 24px 20px; }
+            .container { padding: 20px; }
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .finding-row { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-icon">🔐</div>
+                <span class="logo-text">AutoPentest</span>
+            </div>
+            <span class="header-timestamp">2026-05-31 14:07:59</span>
+        </div>
+        <div class="header-subtitle">Developer Security Feedback Loop — Automated Security Report</div>
+    </div>
+
+    <div class="container">
+        <!-- Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-label">Status</div>
+                <div class="metric-value status">🔴 CRITICAL</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Routes Scanned</div>
+                <div class="metric-value">11</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Total Findings</div>
+                <div class="metric-value">59</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">New Issues</div>
+                <div class="metric-value" style="color: #2ed573">0</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Resolved</div>
+                <div class="metric-value" style="color: #2ed573">0</div>
+            </div>
+        </div>
+
+        <!-- Severity Bar -->
+        
+    <div class="severity-bar">
+        <div class="severity-segment critical" style="width: 1.694915254237288%;" title="CRITICAL: 1"></div><div class="severity-segment high" style="width: 23.728813559322035%;" title="HIGH: 14"></div><div class="severity-segment medium" style="width: 74.57627118644068%;" title="MEDIUM: 44"></div>
+    </div>
+
+        <!-- Diff Panel -->
+        
+
+        <!-- Findings -->
+        <div class="glass-panel">
+            <h2 class="panel-title">🔍 Security Findings</h2>
+            
+        <div class="category-card" data-category="missing_header">
+            <div class="category-header" onclick="toggleCategory(this)">
+                <span class="category-icon">🛡️</span>
+                <span class="category-label">Security Headers</span>
+                <span class="category-count">55</span>
+                <span class="category-chevron">▼</span>
+            </div>
+            <div class="category-body">
+                
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/</span>
+                <span class="finding-desc">Missing header: Content-Security-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/</span>
+                <span class="finding-desc">Missing header: X-Frame-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/</span>
+                <span class="finding-desc">Missing header: X-Content-Type-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/</span>
+                <span class="finding-desc">Missing header: Strict-Transport-Security</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/</span>
+                <span class="finding-desc">Missing header: Referrer-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/login</span>
+                <span class="finding-desc">Missing header: Content-Security-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/login</span>
+                <span class="finding-desc">Missing header: X-Frame-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/login</span>
+                <span class="finding-desc">Missing header: X-Content-Type-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/login</span>
+                <span class="finding-desc">Missing header: Strict-Transport-Security</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/login</span>
+                <span class="finding-desc">Missing header: Referrer-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/login</span>
+                <span class="finding-desc">Missing header: Content-Security-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/login</span>
+                <span class="finding-desc">Missing header: X-Frame-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/login</span>
+                <span class="finding-desc">Missing header: X-Content-Type-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/login</span>
+                <span class="finding-desc">Missing header: Strict-Transport-Security</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/login</span>
+                <span class="finding-desc">Missing header: Referrer-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/register</span>
+                <span class="finding-desc">Missing header: Content-Security-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/register</span>
+                <span class="finding-desc">Missing header: X-Frame-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/register</span>
+                <span class="finding-desc">Missing header: X-Content-Type-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/register</span>
+                <span class="finding-desc">Missing header: Strict-Transport-Security</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/register</span>
+                <span class="finding-desc">Missing header: Referrer-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/register</span>
+                <span class="finding-desc">Missing header: Content-Security-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/register</span>
+                <span class="finding-desc">Missing header: X-Frame-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/register</span>
+                <span class="finding-desc">Missing header: X-Content-Type-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/register</span>
+                <span class="finding-desc">Missing header: Strict-Transport-Security</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/register</span>
+                <span class="finding-desc">Missing header: Referrer-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/dashboard</span>
+                <span class="finding-desc">Missing header: Content-Security-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/dashboard</span>
+                <span class="finding-desc">Missing header: X-Frame-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/dashboard</span>
+                <span class="finding-desc">Missing header: X-Content-Type-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/dashboard</span>
+                <span class="finding-desc">Missing header: Strict-Transport-Security</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/dashboard</span>
+                <span class="finding-desc">Missing header: Referrer-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/search</span>
+                <span class="finding-desc">Missing header: Content-Security-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/search</span>
+                <span class="finding-desc">Missing header: X-Frame-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/search</span>
+                <span class="finding-desc">Missing header: X-Content-Type-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/search</span>
+                <span class="finding-desc">Missing header: Strict-Transport-Security</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/search</span>
+                <span class="finding-desc">Missing header: Referrer-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/profile</span>
+                <span class="finding-desc">Missing header: Content-Security-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/profile</span>
+                <span class="finding-desc">Missing header: X-Frame-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/profile</span>
+                <span class="finding-desc">Missing header: X-Content-Type-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/profile</span>
+                <span class="finding-desc">Missing header: Strict-Transport-Security</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/profile</span>
+                <span class="finding-desc">Missing header: Referrer-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/admin</span>
+                <span class="finding-desc">Missing header: Content-Security-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/admin</span>
+                <span class="finding-desc">Missing header: X-Frame-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/admin</span>
+                <span class="finding-desc">Missing header: X-Content-Type-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/admin</span>
+                <span class="finding-desc">Missing header: Strict-Transport-Security</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/admin</span>
+                <span class="finding-desc">Missing header: Referrer-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/settings</span>
+                <span class="finding-desc">Missing header: Content-Security-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/settings</span>
+                <span class="finding-desc">Missing header: X-Frame-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/settings</span>
+                <span class="finding-desc">Missing header: X-Content-Type-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/settings</span>
+                <span class="finding-desc">Missing header: Strict-Transport-Security</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/settings</span>
+                <span class="finding-desc">Missing header: Referrer-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/settings</span>
+                <span class="finding-desc">Missing header: Content-Security-Policy</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/settings</span>
+                <span class="finding-desc">Missing header: X-Frame-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/settings</span>
+                <span class="finding-desc">Missing header: X-Content-Type-Options</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/settings</span>
+                <span class="finding-desc">Missing header: Strict-Transport-Security</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge medium">MEDIUM</span>
+                <span class="finding-method">POST</span>
+                <span class="finding-path">/settings</span>
+                <span class="finding-desc">Missing header: Referrer-Policy</span>
+            </div>
+            </div>
+        </div>
+        <div class="category-card" data-category="reflection">
+            <div class="category-header" onclick="toggleCategory(this)">
+                <span class="category-icon">🔍</span>
+                <span class="category-label">Input Reflection</span>
+                <span class="category-count">1</span>
+                <span class="category-chevron">▼</span>
+            </div>
+            <div class="category-body">
+                
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/search</span>
+                <span class="finding-desc">Input reflection detected: marker 'AUTO_TEST_12345' reflected in response body</span>
+            </div>
+            </div>
+        </div>
+        <div class="category-card" data-category="status_code">
+            <div class="category-header" onclick="toggleCategory(this)">
+                <span class="category-icon">📊</span>
+                <span class="category-label">Status Codes</span>
+                <span class="category-count">1</span>
+                <span class="category-chevron">▼</span>
+            </div>
+            <div class="category-body">
+                
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/admin</span>
+                <span class="finding-desc">Server error: HTTP 500</span>
+            </div>
+            </div>
+        </div>
+        <div class="category-card" data-category="error_leakage">
+            <div class="category-header" onclick="toggleCategory(this)">
+                <span class="category-icon">⚠️</span>
+                <span class="category-label">Error Leakage</span>
+                <span class="category-count">2</span>
+                <span class="category-chevron">▼</span>
+            </div>
+            <div class="category-body">
+                
+            <div class="finding-row">
+                <span class="severity-badge high">HIGH</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/admin</span>
+                <span class="finding-desc">Python Traceback Exposed</span>
+            </div>
+            <div class="finding-row">
+                <span class="severity-badge critical">CRITICAL</span>
+                <span class="finding-method">GET</span>
+                <span class="finding-path">/admin</span>
+                <span class="finding-desc">Werkzeug Debug Mode Active</span>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Routes -->
+        <div class="glass-panel">
+            <h2 class="panel-title">🗺️ Discovered Routes</h2>
+            <table class="routes-table">
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Path</th>
+                        <th>Status</th>
+                        <th>Source</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr>
+            <td><span class="method-badge method-get">GET</span></td>
+            <td class="route-path">/</td>
+            <td><span class="status-code status-ok">200</span></td>
+            <td class="route-source">crawl</td>
+        </tr>
+        <tr>
+            <td><span class="method-badge method-get">GET</span></td>
+            <td class="route-path">/login</td>
+            <td><span class="status-code status-ok">200</span></td>
+            <td class="route-source">crawl</td>
+        </tr>
+        <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td class="route-path">/login</td>
+            <td><span class="status-code ">None</span></td>
+            <td class="route-source">form</td>
+        </tr>
+        <tr>
+            <td><span class="method-badge method-get">GET</span></td>
+            <td class="route-path">/register</td>
+            <td><span class="status-code status-ok">200</span></td>
+            <td class="route-source">crawl</td>
+        </tr>
+        <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td class="route-path">/register</td>
+            <td><span class="status-code ">None</span></td>
+            <td class="route-source">form</td>
+        </tr>
+        <tr>
+            <td><span class="method-badge method-get">GET</span></td>
+            <td class="route-path">/dashboard</td>
+            <td><span class="status-code status-ok">200</span></td>
+            <td class="route-source">crawl</td>
+        </tr>
+        <tr>
+            <td><span class="method-badge method-get">GET</span></td>
+            <td class="route-path">/search</td>
+            <td><span class="status-code status-ok">200</span></td>
+            <td class="route-source">crawl</td>
+        </tr>
+        <tr>
+            <td><span class="method-badge method-get">GET</span></td>
+            <td class="route-path">/profile</td>
+            <td><span class="status-code status-ok">200</span></td>
+            <td class="route-source">crawl</td>
+        </tr>
+        <tr>
+            <td><span class="method-badge method-get">GET</span></td>
+            <td class="route-path">/admin</td>
+            <td><span class="status-code status-error">500</span></td>
+            <td class="route-source">crawl</td>
+        </tr>
+        <tr>
+            <td><span class="method-badge method-get">GET</span></td>
+            <td class="route-path">/settings</td>
+            <td><span class="status-code status-ok">200</span></td>
+            <td class="route-source">crawl</td>
+        </tr>
+        <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td class="route-path">/settings</td>
+            <td><span class="status-code ">None</span></td>
+            <td class="route-source">form</td>
+        </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Generated by <strong>AutoPentest</strong> &mdash; Developer Security Feedback Loop<br>
+        2026-05-31 14:07:59
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function toggleCategory(header) {
+            const card = header.closest('.category-card');
+            card.classList.toggle('collapsed');
+        }
+
+        // Add staggered animation to category cards
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.category-card');
+            cards.forEach((card, i) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(15px)';
+                card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 400 + i * 80);
+            });
+        });
+    </script>
+</body>
+</html>

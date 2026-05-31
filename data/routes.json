@@ -1,0 +1,99 @@
+[
+  {
+    "url": "http://127.0.0.1:5005",
+    "path": "/",
+    "method": "GET",
+    "source": "crawl",
+    "status_code": 200,
+    "params": {}
+  },
+  {
+    "url": "http://127.0.0.1:5005/login",
+    "path": "/login",
+    "method": "GET",
+    "source": "crawl",
+    "status_code": 200,
+    "params": {}
+  },
+  {
+    "url": "http://127.0.0.1:5005/login",
+    "path": "/login",
+    "method": "POST",
+    "source": "form",
+    "status_code": null,
+    "params": {
+      "username": "testvalue",
+      "password": "testpassword123"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:5005/register",
+    "path": "/register",
+    "method": "GET",
+    "source": "crawl",
+    "status_code": 200,
+    "params": {}
+  },
+  {
+    "url": "http://127.0.0.1:5005/register",
+    "path": "/register",
+    "method": "POST",
+    "source": "form",
+    "status_code": null,
+    "params": {
+      "email": "test@example.com",
+      "username": "testvalue",
+      "password": "testpassword123"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:5005/dashboard",
+    "path": "/dashboard",
+    "method": "GET",
+    "source": "crawl",
+    "status_code": 200,
+    "params": {}
+  },
+  {
+    "url": "http://127.0.0.1:5005/search",
+    "path": "/search",
+    "method": "GET",
+    "source": "crawl",
+    "status_code": 200,
+    "params": {}
+  },
+  {
+    "url": "http://127.0.0.1:5005/profile",
+    "path": "/profile",
+    "method": "GET",
+    "source": "crawl",
+    "status_code": 200,
+    "params": {}
+  },
+  {
+    "url": "http://127.0.0.1:5005/admin",
+    "path": "/admin",
+    "method": "GET",
+    "source": "crawl",
+    "status_code": 500,
+    "params": {}
+  },
+  {
+    "url": "http://127.0.0.1:5005/settings",
+    "path": "/settings",
+    "method": "GET",
+    "source": "crawl",
+    "status_code": 200,
+    "params": {}
+  },
+  {
+    "url": "http://127.0.0.1:5005/settings",
+    "path": "/settings",
+    "method": "POST",
+    "source": "form",
+    "status_code": null,
+    "params": {
+      "display_name": "testvalue"
+    }
+  }
+]
